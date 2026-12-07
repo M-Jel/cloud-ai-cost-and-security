@@ -1,4 +1,5 @@
-# Local data, models and secrets 
+# Local data, models, secrets and editor settings
+.vscode/
 data/
 models/
 .env*
@@ -23,7 +24,4 @@ infra/**/.terraform/
 *.tfstate.*
 *.tfplan
 results/benchmark/vision/2026-10-*.json
-CONTEXT.md
-CLAUDE.md
-.claude/settings.local.json
 notebooks/

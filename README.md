@@ -30,8 +30,8 @@ Everything here was built on a zero budget: a laptop GPU, a free Kaggle T4, and 
 - **fp16 on the T4 costs nothing in quality**: same transcripts, word for word, and same extracted
   fields as bf16.
 - **Self-hosting keeps the data with us.** With an API, every document goes to the provider. With
-  our own server it stays on the machine or in the chosen AWS region (Paris), but then closing the
-  ports, managing keys and updating the software is our job.
+  our own server it stays on the machine or in the chosen AWS region (Paris), but securing the
+  server and keeping it up to date is then our job.
 
 And for bigger models? A bigger model needs more GPU time per request, while an API price stays
 the same. Starting from the measured models, this projection draws where the two lines cross: about
