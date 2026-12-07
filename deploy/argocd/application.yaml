@@ -12,9 +12,9 @@ metadata:
   name: ai-models
   namespace: argocd
 spec:
-  description: Model servers of Threshold-measure-self-hosting
+  description: Model servers of cloud-ai-cost-and-security
   sourceRepos:
-    - https://github.com/Ayoooub222/Threshold-measure-self-hosting.git
+    - https://github.com/M-Jel/cloud-ai-cost-and-security.git
   destinations:
     - server: https://kubernetes.default.svc
       namespace: ai-models
@@ -32,7 +32,7 @@ metadata:
 spec:
   project: ai-models
   source:
-    repoURL: https://github.com/Ayoooub222/Threshold-measure-self-hosting.git
+    repoURL: https://github.com/M-Jel/cloud-ai-cost-and-security.git
     # main for the local GitOps loop; pin a release tag (like the Terraform git_ref) on AWS.
     targetRevision: main
     path: deploy/helm/ai-models

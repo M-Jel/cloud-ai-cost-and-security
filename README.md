@@ -1,7 +1,12 @@
-# Cloud × LLM: what does self-hosting an AI model really cost?
+# Cloud × LLM: what does self-hosting an AI model really cost, and is it safer?
+
+Mini-project of the Cloud Computing course (HPC Lab, HCMC University of Technology), topic 6:
+AI in Cloud, cost and security.
+
+**Authors:** ER RABHI Ayoub (2660034) and JELLOULI Mossab (2660030)
 
 APIs charge per request; a GPU charges per hour, busy or not. So at what volume does running a
-model yourself become cheaper than paying an API? I wanted a real answer, with measurements rather
+model yourself become cheaper than paying an API? We wanted a real answer, with measurements rather
 than spec sheets, so this project serves three open multimodal models, measures what they actually
 deliver, and turns the measurements into a **cost per 1000 requests** to compare with API prices.
 
@@ -9,7 +14,7 @@ Everything here was built on a zero budget: a laptop GPU, a free Kaggle T4, and 
 
 ![Cost per 1000 requests against utilization](docs/figures/cost_vs_utilization.png)
 
-## What I found
+## What we found
 
 - **Transcription is worth self-hosting.** Whisper large-v3-turbo on a `g4dn.xlarge` beats Groq,
   which serves the very same model, above about 19 % utilization on-demand and 6 % on spot (around
@@ -24,6 +29,9 @@ Everything here was built on a zero budget: a laptop GPU, a free Kaggle T4, and 
   audio but only 33 % for vision, and cannot keep a 30 s latency target for a single page.
 - **fp16 on the T4 costs nothing in quality**: same transcripts, word for word, and same extracted
   fields as bf16.
+- **Self-hosting keeps the data with us.** With an API, every document goes to the provider. With
+  our own server it stays on the machine or in the chosen AWS region (Paris), but then closing the
+  ports, managing keys and updating the software is our job.
 
 And for bigger models? A bigger model needs more GPU time per request, while an API price stays
 the same. Starting from the measured models, this projection draws where the two lines cross: about
@@ -136,7 +144,7 @@ tests/          pytest suite (code, schema sync, figures, scripts)
 
 ## Documentation
 
-- [docs/report.md](docs/report.md): method, results, figures, limits.
+- [docs/report.md](docs/report.md): method, results, figures, security and privacy, limits.
 - [docs/usage.md](docs/usage.md): setup and every command (Compose, k3s, Argo CD, benchmarks, k6,
   APIs, Kaggle, Terraform, CI).
 - [docs/decisions.md](docs/decisions.md): the choices behind the numbers and what they imply.

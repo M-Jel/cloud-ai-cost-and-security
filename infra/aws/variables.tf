@@ -59,7 +59,7 @@ variable "nvdp_version" {
 variable "repo_url" {
   description = "Public Git repository that contains the Helm chart."
   type        = string
-  default     = "https://github.com/Ayoooub222/Threshold-measure-self-hosting.git"
+  default     = "https://github.com/M-Jel/cloud-ai-cost-and-security.git"
 }
 
 variable "git_ref" {

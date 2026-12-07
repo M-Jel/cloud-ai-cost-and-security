@@ -434,7 +434,7 @@ The GitHub Actions CI ([ci.yml](../.github/workflows/ci.yml)) runs on every push
 | `python` | `ruff check` + `pytest` (Python 3.13, dependencies installed with `uv`) |
 | `helm` | `helm lint` + `helm template` |
 | `terraform` | `fmt -check`, `init -backend=false`, `validate`, `terraform test` with a mocked AWS provider; on a `v*` tag, checks that the tag equals the default `git_ref` |
-| `image` | on push only, after the other three: builds and publishes `ghcr.io/ayoooub222/threshold-measure-self-hosting/bench-client` |
+| `image` | on push only, after the other three: builds and publishes `ghcr.io/m-jel/cloud-ai-cost-and-security/bench-client` |
 
 Actions are pinned by commit SHA (version in a comment). Dependabot proposes weekly updates for the
 actions and the pip packages; major versions come in separate PRs.
