@@ -54,17 +54,23 @@ comparable model. Image generation is measured for throughput and cold start onl
 The budget was zero: no AWS instance was ever launched. Two free GPUs stand in for cloud GPUs, and
 public AWS prices are applied to what they measure.
 
-**Changes since the project introduction.** In the introduction we planned to compare local
-hardware with Microsoft Azure, and to use Qwen3-ASR-1.7B for audio. We changed two things. The
-cloud is now AWS, because our seminar is about AWS and we preferred to work on one cloud for both.
-The audio model is now whisper-large-v3-turbo, because Groq serves exactly this model as an API: the
-comparison between self-hosting and the API is then made with the same model, and only the way it
-is served changes. The security and privacy part of the question is in section 5.
-
 | Measurement GPU | Architecture | Stands in for | Limit of the proxy |
 |---|---|---|---|
 | RTX 3070 Laptop, 8 GB (local, WSL2) | Ampere, SM 8.6 | A10G of `g5.xlarge` | 8 GB of VRAM instead of 24 GB; a laptop power and cooling budget |
 | Tesla T4, 16 GB (Kaggle, free) | Turing, SM 7.5 | T4 of `g4dn.xlarge` | same GPU, but different CPU, disk and network |
+
+**Changes since the project introduction.** In the introduction we planned to compare local
+hardware with Microsoft Azure, and to use Qwen3-ASR-1.7B for audio. We changed two things.
+
+The cloud is now AWS, for two reasons. Its prices (on-demand and spot, in the Paris region) are
+public and easy to get from AWS's price files. Its GPU instances also match the GPUs we could
+measure on: the `g4dn` instances use the same T4 as Kaggle, and the A10G of the `g5` instances has
+the same architecture as our RTX 3070 Laptop.
+
+The audio model is now whisper-large-v3-turbo. Groq serves exactly this model as an API, so the
+comparison between self-hosting and the API uses the same model, and only the way it is served
+changes. Whisper is also the usual reference model for transcription, which makes our results
+easier to compare with other work. The security and privacy part of the question is in section 5.
 
 ## 2. How it was measured
 
